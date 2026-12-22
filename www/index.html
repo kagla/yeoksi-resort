@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>물녘 리조트</title>
+<meta name="description" content="해 지는 바다를 보고 앉은 객실 열두 칸과 물 위의 독채 두 채, 물녘 리조트입니다.">
+<meta name="theme-color" content="#0a4a55">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="top" id="top">
+<div class="view"><img src="sea.jpg" alt="해 질 녘 바닷가 언덕의 리조트. 언덕 위에 객실 동, 그 아래 수영장, 물 위에 독채가 있다"><canvas id="cv" role="img" aria-label="바닷가 언덕에 있는 리조트의 3D 장면. 때를 고르면 하늘과 바다, 불빛이 바뀌고 객실을 고르면 그 방으로 다가갑니다. 끌어서 돌려볼 수 있습니다"></canvas></div>
+<header><div class="w"><a class="logo" href="#top">물녘 리조트</a><nav aria-label="주요 메뉴"><a href="#rooms">객실</a><a href="#day">하루</a><a href="#cost">요금</a><a href="#news">소식</a><a href="#ask">예약</a></nav></div></header>
+<main class="stage w">
+  <div class="word"><h1>해 지는 쪽으로<br>방을 냈습니다</h1><p id="line" aria-live="polite">나무 다리 끝이 해가 가장 잘 보이는 자리입니다.</p></div>
+  <!-- 고르는 칸: 때마다 나오는 문장은 app.js 위쪽 TIMES 에서 고칩니다. -->
+  <div class="pick">
+    <fieldset hidden><legend>언제 볼까요?</legend><div class="opt" id="time"></div></fieldset>
+    <fieldset hidden><legend>어느 방을 볼까요?</legend><div class="opt" id="room"></div></fieldset>
+    <fieldset hidden class="when"><legend>주무시는 날</legend><div class="opt" id="night"></div></fieldset>
+    <div class="sum" hidden><p id="what"></p><p class="won" id="won" aria-live="polite"></p></div>
+    <button class="b" id="book" type="button" hidden>예약 문의</button>
+  </div>
+</main></div>
+
+<!-- 객실 -->
+<section class="rooms w" id="rooms"><h2>세 가지 방</h2>
+<article class="big"><img src="room-3.jpg" alt="물 위에 기둥을 세워 지은 독채. 짚 지붕 아래 침대와 마루가 있다" loading="lazy"><div><h3>물가 독채</h3><p>나무 다리를 건너 들어갑니다. 마루에서 계단으로 바로 바다에 내려갈 수 있습니다. 물 위라서 밤에는 파도 소리가 들립니다.</p><dl><div><dt>인원</dt><dd>두 분, 최대 세 분</dd></div><div><dt>침대</dt><dd>큰 침대 하나</dd></div><div><dt>넓이</dt><dd>33㎡와 마루</dd></div></dl></div></article>
+<article><img src="room-1.jpg" alt="언덕 위 객실 동. 층마다 바다를 보는 방이 나란히 있다" loading="lazy"><h3>바다방</h3><p>언덕 위에 있어 가장 멀리 보입니다. 열 칸 모두 바다 쪽으로 난 테라스가 있습니다.</p><dl><div><dt>인원</dt><dd>두 분, 최대 세 분</dd></div><div><dt>침대</dt><dd>큰 침대 하나 또는 작은 침대 둘</dd></div><div><dt>넓이</dt><dd>30㎡</dd></div></dl></article>
+<article><img src="room-2.jpg" alt="낮은 담으로 둘러싼 마당과 둥근 욕조가 있는 객실" loading="lazy"><h3>마당방</h3><p>계단이 없어 아이나 어르신과 지내기 편합니다. 담 안쪽 마당에 욕조가 있고 숯불을 피울 수 있습니다.</p><dl><div><dt>인원</dt><dd>두 분, 최대 네 분</dd></div><div><dt>침대</dt><dd>큰 침대 하나와 이부자리</dd></div><div><dt>넓이</dt><dd>42㎡와 마당</dd></div></dl></article>
+</section>
+
+<!-- 하루 -->
+<section class="day" id="day"><div class="w"><h2>오후 세 시부터<br>다음 날 열한 시까지</h2>
+<ol><li><b>오후 3시</b><span>방에 들어갑니다. 일찍 오시면 짐을 맡아 드립니다.</span></li><li><b>오후 7시까지</b><span>수영장을 씁니다. 5월부터 9월까지 열고, 아이용 구명조끼를 빌려드립니다.</span></li><li class="sun"><b id="sunset">해 질 녘</b><span>나무 다리로 나가 보세요. <span id="sunday">날마다 1, 2분씩 달라집니다.</span></span></li><li><b>밤 8시부터 10시</b><span>모래밭에 불을 피웁니다. 비가 오거나 바람이 세면 쉽니다.</span></li><li><b>오전 7시 30분</b><span>물가 식당에서 아침을 냅니다. 9시 30분까지 오시면 됩니다.</span></li><li><b>오전 11시</b><span>방을 비웁니다. 오후까지 짐을 두고 노셔도 됩니다.</span></li></ol></div></section>
+
+<!-- 요금: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="w price" id="cost"><h2>요금</h2><div class="cost" id="ct">
+  <article><h3>바다방</h3><ul><li><b>일요일부터 목요일</b><span class="d">1박, 두 분</span><span class="p">190,000원</span></li><li><b>금요일과 토요일</b><span class="d">1박, 두 분</span><span class="p">250,000원</span></li></ul></article>
+  <article><h3>마당방</h3><ul><li><b>일요일부터 목요일</b><span class="d">1박, 두 분</span><span class="p">260,000원</span></li><li><b>금요일과 토요일</b><span class="d">1박, 두 분</span><span class="p">330,000원</span></li></ul></article>
+  <article><h3>물가 독채</h3><ul><li><b>일요일부터 목요일</b><span class="d">1박, 두 분</span><span class="p">340,000원</span></li><li><b>금요일과 토요일</b><span class="d">1박, 두 분</span><span class="p">430,000원</span></li></ul></article>
+  <article><h3>더하기</h3><ul><li><b>한 분 더</b><span class="d">1박, 이부자리 포함</span><span class="p">30,000원</span></li><li><b>아침 식사</b><span class="d">한 분. 초등학생까지는 반값</span><span class="p">18,000원</span></li><li><b>마당 숯불</b><span class="d">마당방만. 숯과 석쇠 포함</span><span class="p">30,000원</span></li></ul></article>
+</div>
+<!-- 취소: 공정거래위원회 소비자분쟁해결기준(숙박업)의 비율입니다. 성수기 기간은 실제에 맞게 고치세요. -->
+<div class="back"><h3>예약을 취소하면 빼는 금액</h3><p>전체 요금에서 아래만큼 빼고 돌려드립니다. 7월 15일부터 8월 24일까지, 12월 20일부터 2월 20일까지는 성수기로 봅니다. 태풍이나 풍랑 특보로 오실 수 없으면 전부 돌려드립니다.</p>
+<div class="tables"><table><caption>평소</caption><thead><tr><th scope="col">취소한 날</th><th scope="col">일~목</th><th scope="col">금, 토</th></tr></thead><tbody><tr><th scope="row">2일 전까지</th><td>없음</td><td>없음</td></tr><tr><th scope="row">하루 전</th><td>10%</td><td>20%</td></tr><tr><th scope="row">당일</th><td>20%</td><td>30%</td></tr></tbody></table>
+<table><caption>성수기</caption><thead><tr><th scope="col">취소한 날</th><th scope="col">일~목</th><th scope="col">금, 토</th></tr></thead><tbody><tr><th scope="row">10일 전까지</th><td>없음</td><td>없음</td></tr><tr><th scope="row">7일 전까지</th><td>10%</td><td>20%</td></tr><tr><th scope="row">5일 전까지</th><td>30%</td><td>40%</td></tr><tr><th scope="row">3일 전까지</th><td>50%</td><td>60%</td></tr><tr><th scope="row">2일 전부터 당일</th><td>80%</td><td>90%</td></tr></tbody></table></div></div></section>
+
+<!-- 묻는 것과 오시는 길 -->
+<section class="faq"><div class="w two"><h2>오시기 전에</h2><div>
+  <details><summary>아이와 함께 갈 수 있나요?</summary><p>네. 아기 침대와 침대 가드는 미리 말씀하시면 놓아 드립니다. 물가 독채는 마루 아래가 바로 바다라서 초등학생 아래 아이가 있으면 마당방을 권합니다.</p></details>
+  <details><summary>반려동물도 되나요?</summary><p>마당방 두 칸에서만 됩니다. 10kg 아래 한 마리까지이고, 수영장과 식당에는 들어갈 수 없습니다.</p></details>
+  <details><summary>방에서 음식을 해도 되나요?</summary><p>방에는 전기 주전자와 작은 냉장고만 있습니다. 고기는 마당방의 숯불에서만 구울 수 있습니다.</p></details>
+  <details><summary>겨울에도 볼 것이 있나요?</summary><p>수영장은 닫지만 공기가 맑아 해 지는 모습은 겨울이 더 또렷합니다. 마당방 욕조에는 더운물이 나옵니다.</p></details>
+</div></div>
+<dl class="info w"><div><dt>주소</dt><dd>예시군 물녘면 해넘이길 27</dd></div><div><dt>전화</dt><dd>000-000-0000</dd></div><div><dt>버스로 오실 때</dt><dd>예시터미널에서 20분. 시간을 알려주시면 마중 나갑니다</dd></div><div><dt>주차</dt><dd>객실마다 한 대</dd></div></dl></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>12월 31일에는 다리에서 해넘이를 봅니다<span>12월 20일</span></summary><p>오후 5시에 물가 식당 앞에서 모여 나무 다리로 나갑니다. 따뜻한 유자차를 드립니다. 묵지 않으셔도 오실 수 있습니다.</p></details>
+  <details><summary>수영장은 5월 1일에 다시 엽니다<span>12월 1일</span></summary><p>겨울 동안 바닥 타일을 고칩니다. 마당방 욕조는 그대로 쓰실 수 있습니다.</p></details>
+</div></div></section>
+
+<!-- 예약 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w two">
+  <div><h2>날짜를<br>알려주세요</h2><p>빈방이 있는지 보고 전화드립니다. 통화로 정하고 나서 예약금을 받습니다.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">방<select name="kind" id="kind"><option>바다방</option><option>마당방</option><option>물가 독채</option><option>방 추천 받기</option></select></label>
+      <label class="wide">내용<textarea name="message" placeholder="도착하는 날, 며칠 묵는지, 몇 분인지 적어주세요." maxlength="3000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>예약 상담을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">예약 문의 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의를 받았습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>빈방을 확인하고 전화드리겠습니다.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<footer><div class="w">물녘 리조트. 홈페이지 예시를 위한 가상의 리조트이며 객실과 요금도 예시입니다.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
